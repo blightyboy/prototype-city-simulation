@@ -48,7 +48,9 @@ public class GridScript : MonoBehaviour
                 grid[x, y] = cell;
             }
         }
+
         DrawTileset(grid);
+        AddTilesToBuild();
     }
 
     private float Noisefunction(float x, float y, Vector2 Origin)
@@ -89,13 +91,12 @@ public class GridScript : MonoBehaviour
             {
                 CellScript cell = grid[x, y];
 
-                foreach (float waterLevel in waterLevels)
+                for (int waterLevelKey = 0; waterLevelKey < waterLevels.Length; ++waterLevelKey)
                 {
-                    
-                    if (cell.heightLevel < waterLevel)
+                    if (cell.heightLevel < waterLevels[waterLevelKey])
                     {
-                        // logic for multiple water levels (temporarily hardcoded)
-                        tilemap[0].SetTile(new Vector3Int(x, y, 0), tiles[0]);
+                        // logic for multiple water levels
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), tiles[waterLevelKey]);
                     }
                 }
 
@@ -109,5 +110,12 @@ public class GridScript : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void AddTilesToBuild()
+    {
+        Camera camera = Camera.main;
+        TileTouch tiletouch = camera.GetComponent<TileTouch>();
+        tiletouch.buildTileTypes();
     }
 }

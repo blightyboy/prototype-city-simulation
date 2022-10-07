@@ -15,7 +15,7 @@ public class AdvancedRuleTile : RuleTile<AdvancedRuleTile.Neighbor> {
 
     public class Neighbor : RuleTile.TilingRule.Neighbor {
         public const int Any = 3;
-        public const int Specified = 4;
+        public const int Specified = 4; 
         public const int Nothing = 5;
     }
 
