@@ -1,0 +1,215 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using System.Linq;
+
+public class TileTouch : MonoBehaviour
+{
+    [SerializeField]
+    private Tilemap map;
+
+    [SerializeField]
+    private List<TileData> tileDatas;
+
+    private Dictionary<TileBase, TileData> dataFromTiles;
+    private Dictionary<Vector3Int, int> neighboursPerTilePos;
+
+    private BoundsInt bounds;
+    private TileBase[] allTiles;
+
+    [SerializeField]
+    private List<Vector3Int> buildableTiles;
+
+    public AdvancedRuleTile[] tilesToCheck;
+    private RandomiseBuilding buildingData;
+
+    public GameObject building;
+    public float CellSize = 0.16f;
+
+
+    private void Awake()
+    {
+        dataFromTiles = new Dictionary<TileBase, TileData>();
+        neighboursPerTilePos = new Dictionary<Vector3Int, int>();
+        buildingData = building.GetComponent<RandomiseBuilding>();
+
+        foreach (var tileData in tileDatas)
+        {
+            foreach(var tile in tileData.tiles)
+            {
+                dataFromTiles.Add(tile, tileData);
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            for (int i = 0; i <= 100; i++)
+            { 
+                selectRandomGrass();
+            }
+        }
+    }
+
+
+    private int GetNeighborCount(Vector3Int location) 
+    {
+        int count = 0;
+
+        for (int xd = -1; xd <= 1; xd++)
+        { 
+            for (int yd = -1; yd <= 1; yd++)
+            {
+                //don't count this tile
+                if (yd == 0 && xd == 0) continue;
+    
+                //check if tile is in the array
+                if (buildableTiles.Contains(location + new Vector3Int(xd, yd, 0)))
+                {
+                    count++;
+                }
+            }
+        }
+
+        if(count == 8)
+        {
+            return 3;
+        } else
+        {
+            bool TopRight = false, Top = false, Right = false;
+            int xd, yd;
+            // we need to check top, top-right and right
+
+            //top
+
+            xd = -1;
+            yd = -1;
+
+            if (buildableTiles.Contains(location + new Vector3Int(xd, yd, 0)))
+            {
+                TopRight = true;
+            }
+
+            xd = 0;
+            yd = -1;
+
+            if (buildableTiles.Contains(location + new Vector3Int(xd, yd, 0)))
+            {
+                Top = true;
+            }
+
+            xd = -1;
+            yd = 0;
+
+            if (buildableTiles.Contains(location + new Vector3Int(xd, yd, 0)))
+            {
+                Right = true;
+            }
+
+            if (Top && Right && TopRight)
+            {
+                return 2;
+            }
+        }
+
+        return 1;
+    }
+
+    public void buildTileTypes()
+    {
+        bounds = map.cellBounds;
+        allTiles = map.GetTilesBlock(bounds);
+
+        for (int x = 0; x < bounds.size.x; x++)
+        {
+            for (int y = 0; y < bounds.size.y; y++)
+            {
+                TileBase tile = allTiles[x + y * bounds.size.x];
+
+                if (tile != null)
+                {
+                    Vector3Int tilePosition = new Vector3Int(x + bounds.xMin, y + bounds.yMin, bounds.z);
+
+                    TileBase chosenTile = map.GetTile(tilePosition);
+
+                    var tileType = dataFromTiles[chosenTile].isBuildable;
+
+                    if (tileType)
+                    {
+                        buildableTiles.Add(tilePosition);
+                    }
+                }
+            }
+        }
+    }
+
+    private void selectRandomGrass()
+    {
+        // check if the selected tile can match the building type
+        if (buildableTiles.Count != 0)
+        {
+            Vector3Int tilePosition = buildableTiles[Random.Range(0, buildableTiles.Count)];
+            TileBase chosenTile = map.GetTile(tilePosition);
+            
+            map.SetTileFlags(tilePosition, TileFlags.None);
+            map.SetColor(tilePosition, Color.black);
+
+            buildingData.choices = GetNeighborCount(tilePosition);
+
+            int chosenType = Random.Range(1, building.GetComponent<RandomiseBuilding>().choices);
+
+            buildingData.chosenType = chosenType; 
+
+            if(chosenType == 1)
+            {
+                Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
+
+                Debug.Log("x1");
+            }
+            else if(chosenType == 2)
+            {
+                Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
+
+                for (int x = -1; x <= 0; x++)
+                {
+                    for (int y = -1; y <= 0; y++)
+                    {
+                        if (x == 0 && y == 0) continue;
+
+                        buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
+
+                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
+                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
+
+                        Debug.Log("x3");
+                    }
+                }
+            } 
+            else if (chosenType == 3)
+            {
+                Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
+
+                for (int x = -1; x <= 1; x++)
+                {
+                    for (int y = -1; y <= 1; y++)
+                    {
+                        if (x == 0 && y == 0) continue;
+
+                        buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
+
+                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
+                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
+
+                        Debug.Log("x8");
+                    }
+                }
+            }
+
+
+            buildableTiles.Remove(tilePosition);
+        }
+    }
+}
