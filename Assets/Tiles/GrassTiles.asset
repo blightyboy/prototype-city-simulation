@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: GrassTiles
   m_EditorClassIdentifier: 
   tiles:
-  - {fileID: 11400000, guid: 7d85e651261d08f429c7642bc82ea534, type: 2}
+  - {fileID: 11400000, guid: 34039ced25c65ea45aa791e70f2db2f6, type: 2}
   isWater: 0
   isWalkable: 1
   isBuildable: 1
   Type: 1
-  neighbours: 0

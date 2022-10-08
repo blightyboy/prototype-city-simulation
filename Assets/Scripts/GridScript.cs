@@ -18,7 +18,7 @@ public class GridScript : MonoBehaviour
 
     public Tilemap[] tilemap;
 
-    public Tile[] tiles;
+    public RuleTile[] waterTiles;
     
     public RuleTile[] groundTiles;
 
@@ -96,7 +96,7 @@ public class GridScript : MonoBehaviour
                     if (cell.heightLevel < waterLevels[waterLevelKey])
                     {
                         // logic for multiple water levels
-                        tilemap[0].SetTile(new Vector3Int(x, y, 0), tiles[waterLevelKey]);
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[waterLevelKey]);
                     }
                 }
 
@@ -116,6 +116,6 @@ public class GridScript : MonoBehaviour
     {
         Camera camera = Camera.main;
         TileTouch tiletouch = camera.GetComponent<TileTouch>();
-        tiletouch.buildTileTypes();
+        tiletouch.BuildTileTypes();
     }
 }

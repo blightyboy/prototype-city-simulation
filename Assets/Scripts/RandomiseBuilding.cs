@@ -14,7 +14,7 @@ public class RandomiseBuilding : MonoBehaviour
 
     public void Start()
     {
-        chooseBuildingType(choices);
+        ChooseBuldingType();
 
         if(chosenType == 1)
         {
@@ -22,7 +22,7 @@ public class RandomiseBuilding : MonoBehaviour
         }
     }
 
-    public void chooseBuildingType(int variationNumber)
+    public void ChooseBuldingType()
     {
         switch(chosenType)
         {
@@ -41,10 +41,10 @@ public class RandomiseBuilding : MonoBehaviour
         }
 
         gameObject.GetComponent<BoxCollider2D>().size = new Vector2(.16f * chosenType, .16f * chosenType);
-        gameObject.GetComponent<SpriteRenderer>().flipX = trueOrFalse();
+        gameObject.GetComponent<SpriteRenderer>().flipX = TrueOrFalse();
     }
 
-    public bool trueOrFalse()
+    public bool TrueOrFalse()
     {
         return (Random.value > 0.5f);
     } 

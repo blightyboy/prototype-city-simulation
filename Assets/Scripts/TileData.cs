@@ -16,10 +16,8 @@ public class TileData : ScriptableObject
     {
         Water,
         Grass,
-        Sand
+        Cliff
     }
 
     public Types Type;
-
-    public int neighbours = 0;
 }

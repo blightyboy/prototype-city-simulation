@@ -12,16 +12,18 @@ public class TileTouch : MonoBehaviour
     [SerializeField]
     private List<TileData> tileDatas;
 
+    [SerializeField]
     private Dictionary<TileBase, TileData> dataFromTiles;
-    private Dictionary<Vector3Int, int> neighboursPerTilePos;
 
+    [SerializeField]
     private BoundsInt bounds;
+
     private TileBase[] allTiles;
 
     [SerializeField]
     private List<Vector3Int> buildableTiles;
 
-    public AdvancedRuleTile[] tilesToCheck;
+    [SerializeField]
     private RandomiseBuilding buildingData;
 
     public GameObject building;
@@ -31,7 +33,6 @@ public class TileTouch : MonoBehaviour
     private void Awake()
     {
         dataFromTiles = new Dictionary<TileBase, TileData>();
-        neighboursPerTilePos = new Dictionary<Vector3Int, int>();
         buildingData = building.GetComponent<RandomiseBuilding>();
 
         foreach (var tileData in tileDatas)
@@ -48,8 +49,8 @@ public class TileTouch : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             for (int i = 0; i <= 100; i++)
-            { 
-                selectRandomGrass();
+            {
+                SelectRandomBuildable();
             }
         }
     }
@@ -82,8 +83,6 @@ public class TileTouch : MonoBehaviour
             bool TopRight = false, Top = false, Right = false;
             int xd, yd;
             // we need to check top, top-right and right
-
-            //top
 
             xd = -1;
             yd = -1;
@@ -118,8 +117,9 @@ public class TileTouch : MonoBehaviour
         return 1;
     }
 
-    public void buildTileTypes()
+    public void BuildTileTypes()
     {
+        map.CompressBounds();
         bounds = map.cellBounds;
         allTiles = map.GetTilesBlock(bounds);
 
@@ -135,18 +135,21 @@ public class TileTouch : MonoBehaviour
 
                     TileBase chosenTile = map.GetTile(tilePosition);
 
-                    var tileType = dataFromTiles[chosenTile].isBuildable;
-
-                    if (tileType)
+                    if (chosenTile != null)
                     {
-                        buildableTiles.Add(tilePosition);
+                        var tileType = dataFromTiles[chosenTile].isBuildable;
+
+                        if (tileType)
+                        {
+                            buildableTiles.Add(tilePosition);
+                        }
                     }
                 }
             }
         }
     }
 
-    private void selectRandomGrass()
+    private void SelectRandomBuildable()
     {
         // check if the selected tile can match the building type
         if (buildableTiles.Count != 0)
@@ -154,9 +157,6 @@ public class TileTouch : MonoBehaviour
             Vector3Int tilePosition = buildableTiles[Random.Range(0, buildableTiles.Count)];
             TileBase chosenTile = map.GetTile(tilePosition);
             
-            map.SetTileFlags(tilePosition, TileFlags.None);
-            map.SetColor(tilePosition, Color.black);
-
             buildingData.choices = GetNeighborCount(tilePosition);
 
             int chosenType = Random.Range(1, building.GetComponent<RandomiseBuilding>().choices);
@@ -166,8 +166,6 @@ public class TileTouch : MonoBehaviour
             if(chosenType == 1)
             {
                 Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
-
-                Debug.Log("x1");
             }
             else if(chosenType == 2)
             {
@@ -180,11 +178,6 @@ public class TileTouch : MonoBehaviour
                         if (x == 0 && y == 0) continue;
 
                         buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
-
-                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
-                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
-
-                        Debug.Log("x3");
                     }
                 }
             } 
@@ -199,11 +192,6 @@ public class TileTouch : MonoBehaviour
                         if (x == 0 && y == 0) continue;
 
                         buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
-
-                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
-                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
-
-                        Debug.Log("x8");
                     }
                 }
             }
