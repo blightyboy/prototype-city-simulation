@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ced219e9c2ec1f4c87d5d548c48e98b, type: 3}
-  m_Name: Water
+  m_Name: Water 1
   m_EditorClassIdentifier: 
   m_DefaultSprite: {fileID: 1016936794, guid: 692f8d667c5ffab459b6bc9682710bea, type: 3}
   m_DefaultGameObject: {fileID: 0}

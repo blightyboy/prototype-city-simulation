@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: WaterTiles
   m_EditorClassIdentifier: 
   tiles:
+  - {fileID: 11400000, guid: 11976f208502e6b4c96922594a7c4fa0, type: 2}
   - {fileID: 11400000, guid: 6510de11edb8cb242ae4e61e2b6401bc, type: 2}
+  - {fileID: 11400000, guid: c52ac92486ea90144965f18dbd772fe2, type: 2}
   isWater: 1
   isWalkable: 0
   isBuildable: 0

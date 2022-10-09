@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Unity.Mathematics;
 using System;
+using System.Linq;
 using Random = UnityEngine.Random;
 
 public class GridScript : MonoBehaviour
@@ -19,11 +20,14 @@ public class GridScript : MonoBehaviour
     public Tilemap[] tilemap;
 
     public RuleTile[] waterTiles;
-    
     public RuleTile[] groundTiles;
+
+    public GameObject SettlementBuilder;
+    private SettlementBuilder Builder;
 
     private void Start() 
     {
+        Builder = SettlementBuilder.GetComponent<SettlementBuilder>();
         Vector2 Org = new Vector2(Mathf.Sqrt(Seed), Mathf.Sqrt(Seed));
 
         // Generation of Perlin Noise for random terrain
@@ -91,20 +95,31 @@ public class GridScript : MonoBehaviour
             {
                 CellScript cell = grid[x, y];
 
+                if(cell.heightLevel < 0)
+                {
+                    tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[0]);
+                }
+
+                if (cell.heightLevel > 1)
+                {
+                    tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevels.Length-1]);
+                }
+
                 for (int waterLevelKey = 0; waterLevelKey < waterLevels.Length; ++waterLevelKey)
                 {
-                    if (cell.heightLevel < waterLevels[waterLevelKey])
+                    if (cell.heightLevel >= waterLevels[waterLevelKey] && cell.heightLevel <= NextLevel(waterLevels, waterLevelKey, true))
                     {
                         // logic for multiple water levels
                         tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[waterLevelKey]);
                     }
                 }
-
+                
                 for (int groundLevelKey = 0; groundLevelKey < groundLevels.Length; ++groundLevelKey)
                 {
-                    if (cell.heightLevel > groundLevels[groundLevelKey])
+                    if (cell.heightLevel > groundLevels[groundLevelKey] && cell.heightLevel <= NextLevel(groundLevels, groundLevelKey))
                     {
                         // logic for multiple ground levels
+
                         tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevelKey]);
                     }
                 }
@@ -114,8 +129,25 @@ public class GridScript : MonoBehaviour
 
     private void AddTilesToBuild()
     {
-        Camera camera = Camera.main;
-        TileTouch tiletouch = camera.GetComponent<TileTouch>();
-        tiletouch.BuildTileTypes();
+        Builder.GenerateBuildableDictionary();
+        Builder.GenerateSettlements();
+    }
+
+    private float NextLevel(float[] array, int key, bool isWater = false)
+    {
+        int lastKey = array.Length;
+
+        if (key + 1 == lastKey)
+        {
+            if(isWater)
+            {
+                return groundLevels[0];
+            } else
+            {
+                return 1;
+            }
+        }
+
+        return array[key + 1];
     }
 }

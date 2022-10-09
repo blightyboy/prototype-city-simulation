@@ -15,11 +15,6 @@ public class RandomiseBuilding : MonoBehaviour
     public void Start()
     {
         ChooseBuldingType();
-
-        if(chosenType == 1)
-        {
-            transform.position += new Vector3(0.08f, 0.08f, 0f);
-        }
     }
 
     public void ChooseBuldingType()

@@ -42,6 +42,16 @@ Tilemap:
   m_GameObject: {fileID: 958559339366220571}
   m_Enabled: 1
   m_Tiles:
+  - first: {x: 0, y: -6, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 64
+      m_TileSpriteIndex: 64
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
   - first: {x: 10, y: -6, z: 0}
     second:
       serializedVersion: 2
@@ -812,6 +822,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: b1712ab0b65f05f4fbdc50002a7cf9d6, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 5ea9551cb89ccea44bed1f96a6e471a4, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 9411499733d28b24e9c9efb0d1b86aa1, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 938020899, guid: 349a0114382799e4da23baaafa539b11, type: 3}
@@ -941,8 +953,10 @@ Tilemap:
     m_Data: {fileID: 1937634022, guid: 349a0114382799e4da23baaafa539b11, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1016035959, guid: 349a0114382799e4da23baaafa539b11, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -1624510397, guid: 9dbd5828cb3a9f747963c7a67400f048, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 64
+  - m_RefCount: 65
     m_Data:
       e00: 1
       e01: 0
@@ -961,7 +975,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 64
+  - m_RefCount: 65
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -1077,11 +1091,11 @@ Grid:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5191787926769930621}
   m_Enabled: 1
-  m_CellSize: {x: 1, y: 1, z: 0}
+  m_CellSize: {x: 0.16, y: 0.16, z: 0}
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &767624441014591880
+--- !u!114 &8918465484586515099
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

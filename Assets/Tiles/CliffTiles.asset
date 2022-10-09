@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: CliffTiles
   m_EditorClassIdentifier: 
   tiles:
-  - {fileID: 11400000, guid: 48f27a36d6ba59c5b260493b7bf66c9f, type: 2}
+  - {fileID: 11400000, guid: c0ce1f041cc8e70a990760b1726595e6, type: 2}
+  - {fileID: 11400000, guid: 7733ed4a4ccd6b63bb69538999a4373e, type: 2}
   isWater: 0
   isWalkable: 1
   isBuildable: 0
