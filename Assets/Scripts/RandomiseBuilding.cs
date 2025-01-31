@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class RandomiseBuilding : MonoBehaviour
 {
@@ -11,24 +10,34 @@ public class RandomiseBuilding : MonoBehaviour
 
     public int choices;
     public int chosenType;
+    
+    private SpriteRenderer _sr;
+    private BoxCollider2D _col;
 
-    public void Start()
+    private void Awake()
     {
+        _col = GetComponent<BoxCollider2D>();
+        _sr = GetComponent<SpriteRenderer>(); 
+    }
+
+    private void Start() 
+    { 
         ChooseBuildingType();
     }
 
     private void ChooseBuildingType()
     {
-        gameObject.GetComponent<SpriteRenderer>().sprite = chosenType switch
+        _sr.sprite = chosenType switch
         {
             1 => oneTimesBuildings[Random.Range(0, oneTimesBuildings.Length)],
             2 => twoTimesBuildings[Random.Range(0, twoTimesBuildings.Length)],
             3 => threeTimesBuildings[Random.Range(0, threeTimesBuildings.Length)],
-            _ => gameObject.GetComponent<SpriteRenderer>().sprite
+            _ => _sr.sprite 
         };
 
-        gameObject.GetComponent<BoxCollider2D>().size = new Vector2(.16f * chosenType, .16f * chosenType);
-        gameObject.GetComponent<SpriteRenderer>().flipX = TrueOrFalse();
+        _col.size = new Vector2(.16f * chosenType, .16f * chosenType);
+        _col.offset = chosenType == 2 ? new Vector2(0, 0) : new Vector2(-0.08f, -0.08f);
+        _sr.flipX = TrueOrFalse();
     }
 
     private static bool TrueOrFalse()

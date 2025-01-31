@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 1029211211869275527}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.202, y: 2.805, z: -10.251774}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -186,4 +186,5 @@ MonoBehaviour:
   - {fileID: 1828877937, guid: 4967f0f1e392f094b80b1afcb70d2f22, type: 3}
   threeTimesBuildings:
   - {fileID: -282068082, guid: 4967f0f1e392f094b80b1afcb70d2f22, type: 3}
-  pickedType: 3
+  choices: 1
+  chosenType: 1

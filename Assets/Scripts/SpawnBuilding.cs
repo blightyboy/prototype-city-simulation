@@ -27,6 +27,8 @@ public class SpawnBuilding : MonoBehaviour
 
     private void Awake()
     {
+        capitalSize = Random.Range(1, 4);
+        
         int minBorderX, minBorderY, maxBorderX, maxBorderY;
 
         switch (capitalSize)
@@ -78,7 +80,7 @@ public class SpawnBuilding : MonoBehaviour
         buildingData = building.GetComponent<RandomiseBuilding>();
 
         // change radius of trigger depending on capital size
-        this.GetComponent<CircleCollider2D>().radius = capitalSize * 0.56f;
+        GetComponent<CircleCollider2D>().radius = capitalSize * 0.8f;
 
         // building the dictionary
         _buildingsPerSize = new Dictionary<int, int>();
@@ -105,7 +107,7 @@ public class SpawnBuilding : MonoBehaviour
             var chosenType = Random.Range(1, buildingData.choices);
 
             buildingData.chosenType = chosenType;
-            RemoveBuiltTile(tilePosition, chosenType);
+            buildableTiles = Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map);
 
             var lastCreated = Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
 
@@ -113,62 +115,14 @@ public class SpawnBuilding : MonoBehaviour
             map.SetColor(tilePosition, Color.green);
 
             lastCreated.transform.parent = gameObject.transform;
+            lastCreated.name = "Building " + i + " of size " + chosenType + " of " + buildingsToSpawn;
 
             switch (chosenType)
             {
                 case 1:
-                case 3:
-                    lastCreated.transform.position += new Vector3(0.08f, 0.08f, 0f);
+                case 3: 
+                    lastCreated.transform.position += new Vector3(0.16f, 0.16f, 0f);
                     break;
-            }
-        }
-    }
-
-    private void RemoveBuiltTile(Vector3Int tilePosition, int chosenType)
-    {
-        settlementBuildableTilesInRadius.Remove(tilePosition);
-        buildableTiles.Remove(tilePosition);
-
-        map.SetTileFlags(tilePosition, TileFlags.None);
-        map.SetColor(tilePosition, Color.black);
-
-        switch (chosenType)
-        {
-            case 2:
-            {
-                for (var x = -1; x <= 0; x++)
-                {
-                    for (var y = -1; y <= 0; y++)
-                    {
-                        if (x == 0 && y == 0) continue;
-
-                        settlementBuildableTilesInRadius.Remove(tilePosition + new Vector3Int(x, y, 0));
-                        buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
-
-                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
-                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
-                    }
-                }
-
-                break;
-            }
-            case 3:
-            {
-                for (var x = -1; x <= 1; x++)
-                {
-                    for (var y = -1; y <= 1; y++)
-                    {
-                        if (x == 0 && y == 0) continue;
-
-                        settlementBuildableTilesInRadius.Remove(tilePosition + new Vector3Int(x, y, 0));
-                        buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
-
-                        map.SetTileFlags(tilePosition + new Vector3Int(x, y, 0), TileFlags.None);
-                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), Color.black);
-                    }
-                }
-
-                break;
             }
         }
     }

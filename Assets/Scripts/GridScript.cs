@@ -1,87 +1,84 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Unity.Mathematics;
-using System;
-using System.Linq;
-using Random = UnityEngine.Random;
 
 public class GridScript : MonoBehaviour
 {
     public float[] waterLevels;
     public float[] groundLevels;
 
-    public int TextureSize;
-    public float NoiseScale, IslandSize;
-    [Range(1, 20)] public int NoiseOctaves;
-    [Range(0, 99999999)] public int Seed;
+    public int textureSize;
+    public float noiseScale;
+    public float islandSize;
+    [Range(1, 20)] public int noiseOctaves;
+    [Range(0, 99999999)] public int seed;
 
-    CellScript[,] grid;
+    private CellScript[,] _grid;
 
     public Tilemap[] tilemap;
 
     public RuleTile[] waterTiles;
     public RuleTile[] groundTiles;
 
-    public GameObject SettlementBuilder;
-    private SettlementBuilder Builder;
+    private SettlementBuilder _builder;
 
-    private void Start() 
+    private void Start()
     {
-        Builder = SettlementBuilder.GetComponent<SettlementBuilder>();
-        Vector2 Org = new Vector2(Mathf.Sqrt(Seed), Mathf.Sqrt(Seed));
+        _builder = SettlementBuilder.Instance;
+        var org = new Vector2(Mathf.Sqrt(seed), Mathf.Sqrt(seed));
 
         // Generation of Perlin Noise for random terrain
-        float[,] noiseMap = new float[TextureSize, TextureSize];
-        for (int y = 0; y < TextureSize; y++)
+        var noiseMap = new float[textureSize, textureSize];
+        for (var y = 0; y < textureSize; y++)
         {
-            for (int x = 0; x < TextureSize; x++)
+            for (var x = 0; x < textureSize; x++)
             {
-                float noiseValue = Noisefunction(x, y, Org);
+                var noiseValue = NoiseFunction(x, y, org);
                 noiseMap[x, y] = noiseValue;
             }
         }
 
         // Logic to determine what kind of land will be used (water/grass) 
-        grid = new CellScript[TextureSize, TextureSize];
-        for(int y = 0; y < TextureSize; y++)
+        _grid = new CellScript[textureSize, textureSize];
+        for(var y = 0; y < textureSize; y++)
         {
-            for(int x = 0; x < TextureSize; x++)
+            for(var x = 0; x < textureSize; x++)
             {
-                float noiseValue = noiseMap[x, y];
-                CellScript cell = new CellScript(noiseValue);
-                grid[x, y] = cell;
+                var noiseValue = noiseMap[x, y];
+                var cell = new CellScript(noiseValue);
+                _grid[x, y] = cell;
             }
         }
 
-        DrawTileset(grid);
+        DrawTileset(_grid);
         AddTilesToBuild();
     }
 
-    private float Noisefunction(float x, float y, Vector2 Origin)
+    private float NoiseFunction(float x, float y, Vector2 origin)
     {
-        float a = 0, noisesize = NoiseScale, opacity = 1;
+        float a = 0, noiseSize = noiseScale, opacity = 1;
 
-        for (int octaves = 0; octaves < NoiseOctaves; octaves++)
+        for (int octaves = 0; octaves < noiseOctaves; octaves++)
         {
-            float xVal = (x / (noisesize * TextureSize)) + Origin.x;
-            float yVal = (y / (noisesize * TextureSize)) - Origin.y;
-            float z = noise.snoise(new float2(xVal, yVal));
+            var xVal = (x / (noiseSize * textureSize)) + origin.x;
+            var yVal = (y / (noiseSize * textureSize)) - origin.y;
+            var z = noise.snoise(new float2(xVal, yVal));
             a += Mathf.InverseLerp(0, 1, z) / opacity;
 
-            noisesize /= 2f;
+            noiseSize /= 2f;
             opacity *= 2f;
         }
 
-        return a -= FallOffMap(x, y, TextureSize, IslandSize);
+        return a - FallOffMap(x, y, textureSize, islandSize);
     }
 
-    private float FallOffMap(float x, float y, int size, float islandSize)
+    private static float FallOffMap(float x, float y, int size, float islandSizeFallOff)
     {
         float gradient = 1;
 
         gradient /= (x * y) / (size * size) * (1 - (x / size)) * (1 - (y / size));
         gradient -= 16;
-        gradient /= islandSize;
+        gradient /= islandSizeFallOff;
 
 
         return gradient;
@@ -89,20 +86,20 @@ public class GridScript : MonoBehaviour
 
     private void DrawTileset(CellScript[,] grid)
     {
-        for (int y = 0; y < TextureSize; y++)
+        for (var y = 0; y < textureSize; y++)
         {
-            for (int x = 0; x < TextureSize; x++)
+            for (var x = 0; x < textureSize; x++)
             {
-                CellScript cell = grid[x, y];
+                var cell = grid[x, y];
 
-                if(cell.heightLevel < 0)
+                switch (cell.heightLevel)
                 {
-                    tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[0]);
-                }
-
-                if (cell.heightLevel > 1)
-                {
-                    tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevels.Length-1]);
+                    case < 0:
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[0]);
+                        break;
+                    case > 1:
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevels.Length-1]);
+                        break;
                 }
 
                 var waterIndex = 0;
@@ -134,25 +131,21 @@ public class GridScript : MonoBehaviour
 
     private void AddTilesToBuild()
     {
-        Builder.GenerateBuildableDictionary();
-        Builder.GenerateSettlements();
+        _builder.GenerateBuildableDictionary();
+        _builder.GenerateSettlements();
     }
 
     private float NextLevel(float[] array, int key, bool isWater = false)
     {
-        int lastKey = array.Length;
+        var lastKey = array.Length;
 
-        if (key + 1 == lastKey)
+        if (key + 1 != lastKey) return array[key + 1];
+        if(isWater)
         {
-            if(isWater)
-            {
-                return groundLevels[0];
-            } else
-            {
-                return 1;
-            }
+            return groundLevels[0];
         }
 
-        return array[key + 1];
+        return 1;
+
     }
 }

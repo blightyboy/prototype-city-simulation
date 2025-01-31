@@ -53,5 +53,5 @@ MonoBehaviour:
     m_Position: {x: 0, y: 0, z: 0}
     m_Size: {x: 0, y: 0, z: 0}
   buildableTiles: []
-  Settlement: {fileID: 0}
-  SetlementsToBeGenerated: 6
+  settlement: {fileID: 512037890483802393, guid: 7ea44527d0d8d5c49a60588c21e1b103, type: 3}
+  settlementsToBeGenerated: 12

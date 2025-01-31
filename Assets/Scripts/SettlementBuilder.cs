@@ -1,10 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System.Linq;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class SettlementBuilder : MonoBehaviour
@@ -15,7 +11,6 @@ public class SettlementBuilder : MonoBehaviour
     [SerializeField]
     private List<TileData> tileDatas;
 
-    [SerializeField]
     private Dictionary<TileBase, TileData> _dataFromTiles;
 
     [SerializeField]
@@ -33,8 +28,19 @@ public class SettlementBuilder : MonoBehaviour
 
     private RandomiseBuilding _randomiseBuilding;
 
+    public static SettlementBuilder Instance { get; private set; }
+    
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // Prevent duplicate instances
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject); // Keep across scenes
+        
         _dataFromTiles = new Dictionary<TileBase, TileData>();
 
         foreach (var tileData in tileDatas)
@@ -101,7 +107,7 @@ public class SettlementBuilder : MonoBehaviour
                 // sets capital size based on chosen shape
                 _spawnBuilding.capitalSize = chosenType;
                 _randomiseBuilding.chosenType = chosenType;
-                Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map);
+                buildableTiles = Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map);
 
                 _spawnBuilding.map = map;
                 _spawnBuilding.buildableTiles = buildableTiles;
@@ -109,12 +115,13 @@ public class SettlementBuilder : MonoBehaviour
 
                 var lastCreated = Instantiate(settlement, map.CellToWorld(tilePosition), Quaternion.identity);
                 lastCreated.transform.parent = gameObject.transform;
+                lastCreated.name = "Settlement " + i + " of size " + settlement.GetComponent<SpawnBuilding>().capitalSize;  
 
                 switch (chosenType)
                 {
-                    case 1:
-                    case 3:
-                        lastCreated.transform.position += new Vector3(0.08f, 0.08f, 0f);
+                    case 1: 
+                    case 3: 
+                        lastCreated.transform.position += new Vector3(0.16f, 0.16f, 0f);
                         break;
                 }
             }

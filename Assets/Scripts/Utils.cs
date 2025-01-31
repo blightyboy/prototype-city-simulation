@@ -56,7 +56,7 @@ internal abstract class Utils
                 right = true;
             }
 
-            if (top && right && topRight)
+            if (top && right && topRight) 
             {
                 return 2;
             }
@@ -65,7 +65,7 @@ internal abstract class Utils
         return 1;
     }
     
-    public static void RemoveBuiltTiles(Vector3Int tilePosition, int chosenType, List<Vector3Int> buildableTiles, Tilemap map)
+    public static List<Vector3Int> RemoveBuiltTiles(Vector3Int tilePosition, int chosenType, List<Vector3Int> buildableTiles, Tilemap map)
     {
         buildableTiles.Remove(tilePosition);
         map.SetTileFlags(tilePosition, TileFlags.None);
@@ -102,5 +102,7 @@ internal abstract class Utils
                 break;
             }
         }
+
+        return buildableTiles;
     }
 }
