@@ -105,23 +105,28 @@ public class GridScript : MonoBehaviour
                     tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevels.Length-1]);
                 }
 
-                for (int waterLevelKey = 0; waterLevelKey < waterLevels.Length; ++waterLevelKey)
+                var waterIndex = 0;
+                foreach (var tile in waterLevels)
                 {
-                    if (cell.heightLevel >= waterLevels[waterLevelKey] && cell.heightLevel <= NextLevel(waterLevels, waterLevelKey, true))
+                    if (cell.heightLevel >=  waterLevels[waterIndex] && cell.heightLevel <= NextLevel(waterLevels, waterIndex, true))
                     {
                         // logic for multiple water levels
-                        tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[waterLevelKey]);
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), waterTiles[waterIndex]);
                     }
+
+                    waterIndex++;
                 }
                 
-                for (int groundLevelKey = 0; groundLevelKey < groundLevels.Length; ++groundLevelKey)
+                var groundIndex = 0;
+                foreach (var tile in waterLevels)
                 {
-                    if (cell.heightLevel > groundLevels[groundLevelKey] && cell.heightLevel <= NextLevel(groundLevels, groundLevelKey))
+                    if (cell.heightLevel >=  groundLevels[groundIndex] && cell.heightLevel <= NextLevel(groundLevels, groundIndex, true))
                     {
                         // logic for multiple ground levels
+                        tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundIndex]);
+                    } 
 
-                        tilemap[0].SetTile(new Vector3Int(x, y, 0), groundTiles[groundLevelKey]);
-                    }
+                    groundIndex++;
                 }
             }
         }

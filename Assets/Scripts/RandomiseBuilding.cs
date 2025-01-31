@@ -14,32 +14,24 @@ public class RandomiseBuilding : MonoBehaviour
 
     public void Start()
     {
-        ChooseBuldingType();
+        ChooseBuildingType();
     }
 
-    public void ChooseBuldingType()
+    private void ChooseBuildingType()
     {
-        switch(chosenType)
+        gameObject.GetComponent<SpriteRenderer>().sprite = chosenType switch
         {
-            case 1:
-                {
-                    gameObject.GetComponent<SpriteRenderer>().sprite = oneTimesBuildings[Random.Range(0, oneTimesBuildings.Length)];
-                } break;
-            case 2:
-                {
-                    gameObject.GetComponent<SpriteRenderer>().sprite = twoTimesBuildings[Random.Range(0, twoTimesBuildings.Length)];
-                } break;
-            case 3:
-                {
-                    gameObject.GetComponent<SpriteRenderer>().sprite = threeTimesBuildings[Random.Range(0, threeTimesBuildings.Length)];
-                } break;
-        }
+            1 => oneTimesBuildings[Random.Range(0, oneTimesBuildings.Length)],
+            2 => twoTimesBuildings[Random.Range(0, twoTimesBuildings.Length)],
+            3 => threeTimesBuildings[Random.Range(0, threeTimesBuildings.Length)],
+            _ => gameObject.GetComponent<SpriteRenderer>().sprite
+        };
 
         gameObject.GetComponent<BoxCollider2D>().size = new Vector2(.16f * chosenType, .16f * chosenType);
         gameObject.GetComponent<SpriteRenderer>().flipX = TrueOrFalse();
     }
 
-    public bool TrueOrFalse()
+    private static bool TrueOrFalse()
     {
         return (Random.value > 0.5f);
     } 
