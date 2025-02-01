@@ -65,7 +65,7 @@ internal abstract class Utils
         return 1;
     }
     
-    public static List<Vector3Int> RemoveBuiltTiles(Vector3Int tilePosition, int chosenType, List<Vector3Int> buildableTiles, Tilemap map)
+    public static List<Vector3Int> RemoveBuiltTiles(Vector3Int tilePosition, int chosenType, List<Vector3Int> buildableTiles, Tilemap map, bool isCapital = false)
     {
         buildableTiles.Remove(tilePosition);
         map.SetTileFlags(tilePosition, TileFlags.None);
@@ -82,6 +82,7 @@ internal abstract class Utils
                         if (x == 0 && y == 0) continue;
 
                         buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
+                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), !isCapital ? Color.green : Color.blue);
                     }
                 }
 
@@ -93,9 +94,10 @@ internal abstract class Utils
                 {
                     for (int y = -1; y <= 1; y++)
                     {
-                        if (x == 0 && y == 0) continue;
+                        if (x == 0 && y == 0) continue; 
 
                         buildableTiles.Remove(tilePosition + new Vector3Int(x, y, 0));
+                        map.SetColor(tilePosition + new Vector3Int(x, y, 0), !isCapital ? Color.green : Color.blue);
                     }
                 }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -102,12 +103,12 @@ public class SpawnBuilding : MonoBehaviour
             if (settlementBuildableTilesInRadius.Count == 0) continue;
             var tilePosition = settlementBuildableTilesInRadius[Random.Range(0, settlementBuildableTilesInRadius.Count)];
 
-            buildingData.choices = Utils.GetNeighborCount(tilePosition, buildableTiles);
+            buildingData.choices = Utils.GetNeighborCount(tilePosition, settlementBuildableTilesInRadius);
 
-            var chosenType = Random.Range(1, buildingData.choices);
-
+            var chosenType = Random.Range(1, buildingData.choices); 
+ 
             buildingData.chosenType = chosenType;
-            buildableTiles = Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map);
+            settlementBuildableTilesInRadius = Utils.RemoveBuiltTiles(tilePosition, chosenType, settlementBuildableTilesInRadius, map);
 
             var lastCreated = Instantiate(building, map.CellToWorld(tilePosition), Quaternion.identity);
 
@@ -116,12 +117,14 @@ public class SpawnBuilding : MonoBehaviour
 
             lastCreated.transform.parent = gameObject.transform;
             lastCreated.name = "Building " + i + " of size " + chosenType + " of " + buildingsToSpawn;
+            
+            lastCreated.transform.GetComponentInChildren<TextMeshProUGUI>().text = lastCreated.name; 
 
             switch (chosenType)
             {
                 case 1:
-                case 3: 
-                    lastCreated.transform.position += new Vector3(0.16f, 0.16f, 0f);
+                case 3:  
+                    lastCreated.transform.position += new Vector3(0.5f, 0.5f, 0f);
                     break;
             }
         }

@@ -32,7 +32,7 @@ public class SettlementBuilder : MonoBehaviour
     
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance && Instance != this)
         {
             Destroy(gameObject); // Prevent duplicate instances
             return;
@@ -40,6 +40,9 @@ public class SettlementBuilder : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject); // Keep across scenes
+        
+        _spawnBuilding = settlement.GetComponent<SpawnBuilding>();
+        _randomiseBuilding = settlement.GetComponent<RandomiseBuilding>();
         
         _dataFromTiles = new Dictionary<TileBase, TileData>();
 
@@ -50,13 +53,7 @@ public class SettlementBuilder : MonoBehaviour
                 _dataFromTiles.Add(tile, tileData);
             }
         }
-    }
-
-    public void Start()
-    {
-        _spawnBuilding = settlement.GetComponent<SpawnBuilding>();
-        _randomiseBuilding = settlement.GetComponent<RandomiseBuilding>();
-    }
+    } 
 
     public void GenerateBuildableDictionary()
     {
@@ -107,7 +104,7 @@ public class SettlementBuilder : MonoBehaviour
                 // sets capital size based on chosen shape
                 _spawnBuilding.capitalSize = chosenType;
                 _randomiseBuilding.chosenType = chosenType;
-                buildableTiles = Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map);
+                buildableTiles = Utils.RemoveBuiltTiles(tilePosition, chosenType, buildableTiles, map, true);
 
                 _spawnBuilding.map = map;
                 _spawnBuilding.buildableTiles = buildableTiles;
@@ -121,7 +118,7 @@ public class SettlementBuilder : MonoBehaviour
                 {
                     case 1: 
                     case 3: 
-                        lastCreated.transform.position += new Vector3(0.16f, 0.16f, 0f);
+                        lastCreated.transform.position += new Vector3(0.5f, 0.5f, 0f);
                         break;
                 }
             }

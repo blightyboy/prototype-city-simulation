@@ -47,7 +47,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -535,26 +535,26 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      extended-overworld-assets_15: -353616284
+      extended-overworld-assets_0: -1536295024
+      extended-overworld-assets_1: -73233620
       extended-overworld-assets_10: 1992011081
-      extended-overworld-assets_18: 1878635192
-      extended-overworld-assets_3: 1075183849
+      extended-overworld-assets_11: -1727972409
+      extended-overworld-assets_12: 192437957
+      extended-overworld-assets_13: -1587164624
+      extended-overworld-assets_14: -49524477
+      extended-overworld-assets_15: -353616284
+      extended-overworld-assets_16: -1365707547
       extended-overworld-assets_17: -815667376
-      extended-overworld-assets_4: -2073375239
+      extended-overworld-assets_18: 1878635192
       extended-overworld-assets_19: -196575501
+      extended-overworld-assets_2: -282068082
+      extended-overworld-assets_3: 1075183849
+      extended-overworld-assets_4: -2073375239
+      extended-overworld-assets_5: -239174856
+      extended-overworld-assets_6: 1183863107
+      extended-overworld-assets_7: 1828877937
       extended-overworld-assets_8: -587702767
       extended-overworld-assets_9: -938158309
-      extended-overworld-assets_7: 1828877937
-      extended-overworld-assets_0: -1536295024
-      extended-overworld-assets_14: -49524477
-      extended-overworld-assets_5: -239174856
-      extended-overworld-assets_13: -1587164624
-      extended-overworld-assets_11: -1727972409
-      extended-overworld-assets_1: -73233620
-      extended-overworld-assets_2: -282068082
-      extended-overworld-assets_6: 1183863107
-      extended-overworld-assets_12: 192437957
-      extended-overworld-assets_16: -1365707547
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
