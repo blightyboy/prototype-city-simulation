@@ -65,13 +65,13 @@ internal abstract class Utils
         return 1;
     }
     
-    public static List<Vector3Int> RemoveBuiltTiles(Vector3Int tilePosition, int chosenType, List<Vector3Int> buildableTiles, Tilemap map, bool isCapital = false)
+    public static List<Vector3Int> RemoveBuiltTiles(Vector3Int tilePosition, int buildingSize, List<Vector3Int> buildableTiles, Tilemap map, bool isCapital = false)
     {
         buildableTiles.Remove(tilePosition);
         map.SetTileFlags(tilePosition, TileFlags.None);
         map.SetColor(tilePosition, Color.blue);
 
-        switch (chosenType)
+        switch (buildingSize)
         {
             case 2:
             {

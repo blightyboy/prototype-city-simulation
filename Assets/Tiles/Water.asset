@@ -18,14 +18,14 @@ MonoBehaviour:
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: -486776842, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: -440520495, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: 747539733, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: -1001425244, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: -1044599632, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: 1650956236, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: 1848294745, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
-    - {fileID: 1756202321, guid: 36b2be7a200191a48b801e7685fc44bb, type: 3}
+    - {fileID: 1736960648, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: 1198427286, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: -493195775, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: 1389141748, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: -2074904589, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: 781683139, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: 863571133, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
+    - {fileID: 475366802, guid: 60fa1e6e32193ec40bf08920a07abb69, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
