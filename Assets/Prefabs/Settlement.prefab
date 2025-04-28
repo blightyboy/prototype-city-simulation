@@ -185,7 +185,8 @@ MonoBehaviour:
   - {fileID: 8075590621370801359, guid: ede9be323dfb9ea4b95036034cde1cb0, type: 3}
   threeTimeBuildings:
   - {fileID: 8075590621370801359, guid: ede9be323dfb9ea4b95036034cde1cb0, type: 3}
-  maxBuildingsPerSettlement: 3
+  baseMaxBuildings: 3
+  buildingsPerSizeIncrease: 3
   minCapitalSize: 1
   maxCapitalSize: 3
   settlementRadius: {fileID: 8692669075765571988}
@@ -194,8 +195,7 @@ MonoBehaviour:
   showDebugVisuals: 1
   radiusGizmoColor: {r: 0, g: 1, b: 0, a: 0.2}
   buildableAreaGizmoColor: {r: 1, g: 1, b: 0, a: 0.3}
-  internalRoadGridScale: 0.25
-  roadColor: {r: 0.6, g: 0.4, b: 0.2, a: 1}
+  roadTile: {fileID: 11400000, guid: 24086b60e231d2e4a8ccc0a9d99d781c, type: 2}
 --- !u!1 &2649707742081874925
 GameObject:
   m_ObjectHideFlags: 0

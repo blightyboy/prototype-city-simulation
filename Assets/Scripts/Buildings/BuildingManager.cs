@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,41 +6,53 @@ namespace Buildings
 {
     public class BuildingManager : MonoBehaviour
     {
-        private GridData _gridData;
-        private readonly List<GameObject> _buildings = new();
+        // Store building information with position and size
+        private readonly Dictionary<GameObject, (Vector3Int position, int size)> _buildingInfo = new();
+        
+        // Store buildings by settlement
+        private readonly Dictionary<GameObject, List<GameObject>> _settlementBuildings = new();
+        
+        // Store settlement capitals
+        private readonly Dictionary<GameObject, (Vector3Int position, int size)> _capitals = new();
 
-        public void Initialize(GridData gridData)
+        public void RegisterBuilding(GameObject building, Vector3Int position, int size, GameObject settlement = null)
         {
-            _gridData = gridData;
+            if (!building || _buildingInfo.ContainsKey(building)) return;
+            
+            // Store building information
+            _buildingInfo[building] = (position, size); 
+            
+            // If this is a settlement (capital building)
+            if (building.name.StartsWith("Settlement"))
+            { 
+                _capitals[building] = (position, size);
+                _settlementBuildings[building] = new List<GameObject> { building }; 
+            }
+            // If this is a regular building
+            else if (settlement && _settlementBuildings.TryGetValue(settlement, out var settlementBuilding))
+            {
+                settlementBuilding.Add(building);
+            }
         }
 
-        public void RegisterBuilding(GameObject building)
+        public (Vector3Int position, int size) GetBuildingInfo(GameObject building)
         {
-            if (!building || _buildings.Contains(building)) return;
-            _buildings.Add(building);
-            Debug.Log($"Registered building: {building.name}");
+            return _buildingInfo.TryGetValue(building, out var info) ? info : (Vector3Int.zero, 0);
         }
 
-        public void UnregisterBuilding(GameObject building)
+        public List<GameObject> GetSettlementBuildings(GameObject settlement)
         {
-            if (building == null || !_buildings.Contains(building)) return;
-            _buildings.Remove(building);
-            Debug.Log($"Unregistered building: {building.name}");
+            return new List<GameObject>(_settlementBuildings.TryGetValue(settlement, out var buildings) ? buildings : Array.Empty<GameObject>());
         }
 
-        public List<GameObject> GetAllBuildings()
+        public (Vector3Int position, int size) GetCapitalInfo(GameObject settlement)
         {
-            return new List<GameObject>(_buildings);
+            return _capitals.TryGetValue(settlement, out var info) ? info : (Vector3Int.zero, 0);
         }
 
         public int GetBuildingCount()
         {
-            return _buildings.Count;
-        }
-
-        public void SetTileColor(Vector3Int position, Color color)
-        {
-            if (_gridData) _gridData.SetTileColor(position, color);
+            return _buildingInfo.Count;
         }
     }
 } 

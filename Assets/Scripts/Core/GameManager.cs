@@ -17,29 +17,28 @@ namespace Core
         [SerializeField] private SettlementManager settlementManager;
         [SerializeField] private List<TileData> tileDatas;
         [SerializeField] private Tilemap map;
+        
+        private IEnumerator _gridDataEnumerator;
+        private IEnumerator _gridScriptEnumerator;
+        private IEnumerator _generateBuildableEnumerator;
 
         private void Start()
         {
+            _generateBuildableEnumerator = gridData.GenerateBuildableTilesAsync();
+            _gridScriptEnumerator = gridScript.Initialize(gridData, settlementManager);
+            _gridDataEnumerator = gridData.Initialize(tileDatas, map);
             StartCoroutine(InitializeGameAsync());
         }
 
         private IEnumerator InitializeGameAsync()
         {
-            Debug.Log("Starting game initialization...");
-            // Initialize managers
-            buildingManager.Initialize(gridData);
-            settlementManager.Initialize(gridData, gridScript, buildingManager);
+            yield return StartCoroutine(settlementManager.Initialize(gridData, gridScript, buildingManager));
         
-            yield return StartCoroutine(gridData.Initialize(tileDatas, map));
+            yield return StartCoroutine(_gridDataEnumerator);
         
-            Debug.Log($"Initializing GridScript");
-            yield return StartCoroutine(gridScript.Initialize(gridData, settlementManager));
+            yield return StartCoroutine(_gridScriptEnumerator);
         
-            yield return StartCoroutine(gridData.GenerateBuildableTilesAsync());
-
-            Debug.Log($"Generated {gridData.BuildableTiles.Count} buildable tiles. Proceeding with initialization.");
-        
-            Debug.Log("Game initialization complete!");
+            yield return StartCoroutine(_generateBuildableEnumerator);
         }
     }
 } 

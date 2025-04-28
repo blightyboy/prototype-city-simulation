@@ -20,24 +20,11 @@ public class GridData : MonoBehaviour
 
         if (TileDataList == null || TileDataList.Count == 0)
         {
-            Debug.LogError("No TileData provided for initialization!");
             yield return false;
         }
 
         foreach (var tileData in TileDataList!)
         {
-            if (!tileData)
-            {
-                Debug.LogError("Null TileData found in initialization list!");
-                continue;
-            }
-
-            if (tileData.tiles == null)
-            {
-                Debug.LogError($"Tiles array is null in TileData {tileData.name}!");
-                continue;
-            }
-
             foreach (var tile in tileData.tiles)
             {
                 if (tile)
@@ -49,12 +36,10 @@ public class GridData : MonoBehaviour
 
         if (DataFromTiles.Count == 0)
         {
-            Debug.LogError("No valid tile mappings created during initialization!");
             yield return false; 
         }
 
         yield return true;
-        Debug.Log($"GridData initialized with {DataFromTiles.Count} tile mappings");
     }
 
     public IEnumerator GenerateBuildableTilesAsync()
@@ -73,7 +58,6 @@ public class GridData : MonoBehaviour
         // Ensure the tilemap is still valid
         if (!_map)
         {
-            Debug.LogError("Tilemap reference was lost during generation!");
             isBuildableTilesGenerated = true; // Set to true even on error to prevent infinite waiting
             yield break;
         }
@@ -94,13 +78,10 @@ public class GridData : MonoBehaviour
             
             if (_map.GetUsedTilesCount() == 0)
             {
-                Debug.LogError("Timeout waiting for tiles to be populated!");
                 isBuildableTilesGenerated = true; // Set to true even on error to prevent infinite waiting
                 yield break;
             }
         }
-
-        Debug.Log($"Found {_map.GetUsedTilesCount()} tiles in tilemap");
 
         BoundsInt tileBounds;
         TileBase[] allTiles;
@@ -113,7 +94,6 @@ public class GridData : MonoBehaviour
 
             if (allTiles == null || allTiles.Length == 0)
             {
-                Debug.LogError("No tiles found in tilemap! Make sure the tilemap is properly populated.");
                 isBuildableTilesGenerated = true; // Set to true even on error to prevent infinite waiting
                 yield break;
             }
@@ -124,12 +104,6 @@ public class GridData : MonoBehaviour
             isBuildableTilesGenerated = true; // Set to true even on error to prevent infinite waiting
             yield break;
         }
-
-        Debug.Log($"Grid bounds: {tileBounds.size}, Total tiles: {allTiles.Length}");
-        
-        var processedTiles = 0;
-        var totalTiles = tileBounds.size.x * tileBounds.size.y;
-        var buildableTilesFound = 0;
 
         // Process tiles in columns
         for (var x = 0; x < tileBounds.size.x; x++)
@@ -153,10 +127,7 @@ public class GridData : MonoBehaviour
                     if (DataFromTiles.TryGetValue(chosenTile, out var tileData) && tileData.isBuildable)
                     {
                         columnTiles.Add(tilePosition);
-                        buildableTilesFound++;
                     }
-
-                    processedTiles++;
                 }
             }
             catch (System.Exception e)
@@ -170,7 +141,6 @@ public class GridData : MonoBehaviour
 
             // Yield after processing each column
             if (x % 10 != 0) continue;
-            Debug.Log($"Processed {processedTiles}/{totalTiles} tiles. Found {buildableTilesFound} buildable tiles so far.");
             yield return null;
         }
 
@@ -178,15 +148,9 @@ public class GridData : MonoBehaviour
         if (tempBuildableTiles.Count > 0)
         {
             BuildableTiles = new List<Vector3Int>(tempBuildableTiles);
-            Debug.Log($"Successfully generated {BuildableTiles.Count} buildable tiles.");
-        }
-        else
-        {
-            Debug.LogError("No buildable tiles found! Check that some tiles are marked as buildable in their TileData.");
         }
 
         isBuildableTilesGenerated = true;
-        Debug.Log("Buildable tiles generation complete");
     }
 
     public bool AreBuildableTilesReady()
@@ -194,15 +158,13 @@ public class GridData : MonoBehaviour
         return isBuildableTilesGenerated && BuildableTiles is { Count: > 0 };
     }
 
-    public void SetTileColor(Vector3Int position, Color color)
-    {
-        if (!_map) return;
-        _map.SetTileFlags(position, TileFlags.None);
-        _map.SetColor(position, color);
-    }
-
     public Vector3 CellToWorld(Vector3Int position)
     {
         return _map ? _map.CellToWorld(position) : Vector3.zero;
+    }
+    
+    public Vector3Int WorldToCell(Vector3 position)
+    {
+        return _map ? _map.WorldToCell(position) : Vector3Int.zero; 
     }
 } 

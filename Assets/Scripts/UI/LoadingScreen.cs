@@ -55,11 +55,6 @@ public class LoadingScreen : MonoBehaviour
         {
             if (_instance) return _instance;
             _instance = FindObjectOfType<LoadingScreen>();
-            if (!_instance)
-            {
-                Debug.LogError("No LoadingScreen found in the scene!");
-            }
-            
             return _instance;
         }
     }
@@ -111,26 +106,29 @@ public class LoadingScreen : MonoBehaviour
         if (!_isActive) return;
 
         // Smoothly update progress bar
-        if (!Mathf.Approximately(_currentProgress, _targetProgress))
+        if (Mathf.Approximately(_currentProgress, _targetProgress)) return;
+        _currentProgress = Mathf.Lerp(_currentProgress, _targetProgress, Time.deltaTime * 5f);
+        if (progressBar)
         {
-            _currentProgress = Mathf.Lerp(_currentProgress, _targetProgress, Time.deltaTime * 5f);
-            if (progressBar)
-            {
-                progressBar.value = _currentProgress;
-            }
-            
-            if (progressText)
-            {
-                progressText.text = $"{Mathf.Round(_currentProgress * 100)}%";
-            }
+            progressBar.value = _currentProgress;
         }
-
-        // Update loading text animation
-        if (!loadingText || string.IsNullOrEmpty(_currentMessage)) return;
-        var dots = Mathf.PingPong(Time.time * animationSpeed, 3);
-        var dotsString = new string('.', (int)dots);
-        loadingText.text = $"{loadingPrefix}{_currentMessage}{dotsString}";
+            
+        if (progressText)
+        {
+            progressText.text = $"{Mathf.Round(_currentProgress * 100)}%";
+        }
     }
+
+    private void LateUpdate()
+    {
+        if (!_isActive) return;
+
+        // Only update animation every few frames for efficiency
+        if (Time.frameCount % 5 != 0 || !loadingText || string.IsNullOrEmpty(_currentMessage)) return;
+        var dots = Mathf.PingPong(Time.time * animationSpeed, 3);
+        loadingText.text = $"{loadingPrefix}{_currentMessage}{new string('.', (int)dots)}";
+    }
+
 
     public void Show()
     {
@@ -157,7 +155,7 @@ public class LoadingScreen : MonoBehaviour
         UpdateState(LoadingState.GeneratingWorld);
     }
 
-    public void Hide(bool immediate = false)
+    private void Hide(bool immediate = false)
     {
         if (immediate)
         {

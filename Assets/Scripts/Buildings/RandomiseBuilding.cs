@@ -31,8 +31,8 @@ namespace Buildings
         {
             buildingSize = Mathf.Clamp(buildingSize, 1, 3);
 
-            // Select sprite based on building size
-            Sprite[] spriteArray = buildingSize switch
+            // Select sprite based on building size 
+            var spriteArray = buildingSize switch
             {
                 1 => oneTimesBuildings,
                 2 => twoTimesBuildings,
@@ -40,29 +40,30 @@ namespace Buildings
                 _ => oneTimesBuildings
             };
 
-            if (spriteArray == null || spriteArray.Length == 0)
-            {
-                Debug.LogError($"No sprites available for building size {buildingSize}!");
-                return;
-            }
-
             // Update sprite
             _spriteRenderer.sprite = spriteArray[Random.Range(0, spriteArray.Length)];
-
-            // Keep transform scale at 1 since we're using size-appropriate sprites
-            transform.localScale = Vector3.one;
 
             // Update collider size to match the building size
             if (_collider)
             {
-                _collider.size = new Vector2(TileSize * buildingSize, TileSize * buildingSize);
+                _collider.size = new Vector2(TileSize, TileSize); 
                 _collider.offset = Vector2.zero;
             }
-        
+            
+            var scaleSize = Random.Range(1.25f, 1.75f); 
+
+            var scale = buildingSize switch
+            {
+                1 =>  new Vector3(scaleSize, scaleSize, 1),
+                2 =>  new Vector3(scaleSize, scaleSize, 1),
+                3 =>  new Vector3(scaleSize, scaleSize, 1),
+                _ =>  new Vector3(1f, 1f, 1) 
+            }; 
+            
+            transform.localScale = scale;
+
             // Randomly flip the sprite
             _spriteRenderer.flipX = Random.value > 0.5f;
-
-            Debug.Log($"Updated building to size {buildingSize} with appropriate sprite");
         }
     }
 } 

@@ -176,8 +176,6 @@ public class GridScript : MonoBehaviour
                 yield return null;
             }
         }
-        
-        Debug.Log("Noise map generation complete");
     }
     
     private IEnumerator CreateGridCellsAsync()
@@ -284,13 +282,10 @@ public class GridScript : MonoBehaviour
         if (debugTilemap) debugTilemap.RefreshAllTiles();
         if (highwayTilemap) highwayTilemap.RefreshAllTiles();
         
-        Debug.Log($"Placed {tilesPlaced} tiles"); 
-        
         // Wait for tiles to be properly placed
         yield return new WaitForSeconds(0.5f);
         
         // Generate buildable tiles and wait for completion
-        Debug.Log("Starting buildable tiles generation...");
         yield return StartCoroutine(_gridData.GenerateBuildableTilesAsync());
         
         // Wait for buildable tiles to be ready with timeout
@@ -301,7 +296,6 @@ public class GridScript : MonoBehaviour
         {
             if (Time.time - waitStartTime > maxWaitTime)
             {
-                Debug.LogWarning("Timeout waiting for buildable tiles generation!");
                 break;
             }
             
@@ -310,11 +304,8 @@ public class GridScript : MonoBehaviour
         
         if (!_gridData.AreBuildableTilesReady())
         {
-            Debug.LogError("Buildable tiles generation failed or timed out!");
             yield break;
         }
-        
-        Debug.Log($"Buildable tiles generation complete. Found {_gridData.BuildableTiles.Count} buildable tiles.");
         
         // Start settlement generation
         yield return StartCoroutine(_settlementManager.GenerateSettlementsAsync());

@@ -43,27 +43,21 @@ public class PixelPerfectCameraController : MonoBehaviour
         
         // Find the GridScript
         _gridScript = FindObjectOfType<GridScript>();
-        if (_gridScript)
-        {
-            // Set boundaries based on grid size
-            float gridSize = _gridScript.textureSize;
-            _minX = 0f;
-            _maxX = gridSize;
-            _minY = 0f;
-            _maxY = gridSize;
+        if (!_gridScript) return;
+        // Set boundaries based on grid size
+        float gridSize = _gridScript.textureSize;
+        _minX = 0f;
+        _maxX = gridSize;
+        _minY = 0f;
+        _maxY = gridSize;
             
-            // Center the camera on the grid
-            var transform1 = transform;
-            transform1.position = new Vector3(
-                gridSize * 0.5f,
-                gridSize * 0.5f,
-                transform1.position.z
-            );
-        }
-        else
-        {
-            Debug.LogWarning("GridScript not found! Camera boundaries will not be set correctly.");
-        }
+        // Center the camera on the grid
+        var transform1 = transform;
+        transform1.position = new Vector3(
+            gridSize * 0.5f,
+            gridSize * 0.5f,
+            transform1.position.z
+        );
     }
     
     private void Update()
@@ -87,7 +81,8 @@ public class PixelPerfectCameraController : MonoBehaviour
         }
         
         // Scale movement speed with zoom level for consistent feel
-        currentSpeed *= (_cam.orthographicSize / 5f);
+        var orthographicSize = _cam.orthographicSize;
+        currentSpeed *= (orthographicSize / Mathf.Clamp(orthographicSize, 2f, 10f));
 
         var position = transform.position;
         var targetPosition = position + new Vector3(moveX, moveY, 0) * (currentSpeed * Time.deltaTime);
