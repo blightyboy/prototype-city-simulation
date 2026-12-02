@@ -114,7 +114,7 @@ Code is organised into `Core`, `Settlements` and `Buildings` namespaces. Manager
 ## Getting Started
 **Requirements:** Unity Hub with Unity **6000.0.32f1**, and Git, because one package is resolved from a Git URL.
 ```bash
-git clone https://github.com/blightyboy/prototype-game.git
+git clone https://github.com/blightyboy/prototype-city-simulation.git
 ```
 1. Open the folder in Unity Hub and let packages resolve.
 2. Open `Assets/Scenes/SampleScene.unity`.
