@@ -143,4 +143,3 @@ This is a prototype, so some trade-offs favoured iteration speed. These are the 
 - **Save/load.** Persisting the seed and generation parameters, rather than the whole world state, would be enough to restore a world.
 - **Decoupling and tests.** Extracting the pure algorithms (noise, MST, A\*, placement) out of `MonoBehaviour`s would allow Edit Mode unit tests with the Unity Test Framework and make the systems engine-agnostic.
 - **Input System migration.** Move from the legacy `Input` API to the new Input System for rebindable controls and gamepad support.
-A more detailed breakdown of the architecture, coupling points and porting considerations is in [`ARCHITECTURE_ANALYSIS.md`](ARCHITECTURE_ANALYSIS.md).
